@@ -1,6 +1,9 @@
 <?php
 
+use App\Http\Controllers\AsignacionController;
+use App\Http\Controllers\CooperanteController;
 use App\Http\Controllers\ProfileController;
+use App\Http\Controllers\ProyectoController;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -26,6 +29,12 @@ Route::middleware('auth')->group(function () {
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
     Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
     Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
+
+    Route::resource('cooperantes', CooperanteController::class);
+    Route::resource('proyectos', ProyectoController::class);
+    Route::resource('asignaciones', AsignacionController::class);
+    Route::get('asignaciones/reporte', [AsignacionController::class, 'reporte'])->name('asignaciones.reporte');
+    Route::get('asignaciones/reporte/buscar', [AsignacionController::class, 'reportePorCooperante'])->name('asignaciones.reporte.buscar');
 });
 
 require __DIR__.'/auth.php';
