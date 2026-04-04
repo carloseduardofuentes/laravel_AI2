@@ -1,41 +1,85 @@
-@extends('layouts.app传统')
+<x-app-layout>
+    <x-slot name="header">
+        <div class="flex justify-between items-center">
+            <h2 class="font-semibold text-xl text-gray-800 leading-tight">
+                {{ __('Nuevo Proyecto') }}
+            </h2>
+            <a href="{{ route('proyectos.index') }}" class="inline-flex items-center px-4 py-2 bg-white border border-gray-300 rounded-md font-semibold text-xs text-gray-700 uppercase tracking-widest shadow-sm hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:ring-offset-2 transition ease-in-out duration-150">
+                <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"></path></svg>
+                Volver al listado
+            </a>
+        </div>
+    </x-slot>
 
-@section('content')
-<div class="container">
-    <div class="d-flex justify-content-between align-items-center mb-4">
-        <h1>Nuevo Proyecto</h1>
-        <a href="{{ route('proyectos.index') }}" class="btn btn-secondary">Volver</a>
-    </div>
-
-    <div class="card">
-        <div class="card-body">
-            <form action="{{ route('proyectos.store') }}" method="POST">
-                @csrf
-                <div class="mb-3">
-                    <label for="nombre" class="form-label">Nombre</label>
-                    <input type="text" class="form-control @error('nombre') is-invalid @enderror" id="nombre" name="nombre" value="{{ old('nombre') }}" required>
-                    @error('nombre')
-                        <div class="invalid-feedback">{{ $message }}</div>
-                    @enderror
+    <div class="py-12">
+        <div class="max-w-3xl mx-auto sm:px-6 lg:px-8">
+            <x-ui.card>
+                
+                <div class="bg-emerald-50/50 border-b border-gray-100 px-8 py-6">
+                    <h3 class="text-lg font-bold text-gray-900 flex items-center">
+                        <svg class="w-5 h-5 mr-2 text-emerald-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path></svg>
+                        Información del Proyecto
+                    </h3>
+                    <p class="text-sm text-gray-500 mt-1">Completa los campos a continuación para registrar un nuevo proyecto en el sistema.</p>
                 </div>
 
-                <div class="mb-3">
-                    <label for="descripcion" class="form-label">Descripción</label>
-                    <textarea class="form-control @error('descripcion') is-invalid @enderror" id="descripcion" name="descripcion" rows="3">{{ old('descripcion') }}</textarea>
-                    @error('descripcion')
-                        <div class="invalid-feedback">{{ $message }}</div>
-                    @enderror
-                </div>
+                <div class="p-8">
+                    <form action="{{ route('proyectos.store') }}" method="POST">
+                        @csrf
+                        <div class="space-y-6">
+                            
+                            <div>
+                                <label for="nombre" class="block text-sm font-semibold text-gray-700 mb-1">Nombre del Proyecto <span class="text-red-500">*</span></label>
+                                <x-ui.icon-input 
+                                    id="nombre" 
+                                    name="nombre" 
+                                    value="{{ old('nombre') }}" 
+                                    required 
+                                    placeholder="Ej. Implementación Q1 2024"
+                                    :hasError="$errors->has('nombre')">
+                                    <x-slot name="icon">
+                                        <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"></path></svg>
+                                    </x-slot>
+                                </x-ui.icon-input>
+                                @error('nombre')
+                                    <p class="mt-2 text-sm text-red-600 flex items-center"><svg class="w-4 h-4 mr-1" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7 4a1 1 0 11-2 0 1 1 0 012 0zm-1-9a1 1 0 00-1 1v4a1 1 0 102 0V6a1 1 0 00-1-1z" clip-rule="evenodd"></path></svg>{{ $message }}</p>
+                                @enderror
+                            </div>
 
-                <div class="mb-3 form-check">
-                    <input type="checkbox" class="form-check-input" id="activo" name="activo" value="1" {{ old('activo', true) ? 'checked' : '' }}>
-                    <label class="form-check-label" for="activo">Activo</label>
-                </div>
+                            <div>
+                                <label for="descripcion" class="block text-sm font-semibold text-gray-700 mb-1">Descripción <span class="text-gray-400 font-normal">(Opcional)</span></label>
+                                <textarea id="descripcion" name="descripcion" rows="4" class="focus:ring-emerald-500 focus:border-emerald-500 block w-full sm:text-sm border-gray-300 rounded-lg shadow-sm transition-all duration-200 hover:border-gray-400 resize-none @error('descripcion') border-red-300 text-red-900 focus:ring-red-500 focus:border-red-500 @enderror" placeholder="Describe brevemente los objetivos y alcance de este proyecto...">{{ old('descripcion') }}</textarea>
+                                @error('descripcion')
+                                    <p class="mt-2 text-sm text-red-600 flex items-center"><svg class="w-4 h-4 mr-1" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7 4a1 1 0 11-2 0 1 1 0 012 0zm-1-9a1 1 0 00-1 1v4a1 1 0 102 0V6a1 1 0 00-1-1z" clip-rule="evenodd"></path></svg>{{ $message }}</p>
+                                @enderror
+                            </div>
 
-                <button type="submit" class="btn btn-primary">Guardar</button>
-                <a href="{{ route('proyectos.index') }}" class="btn btn-secondary">Cancelar</a>
-            </form>
+                            <div class="bg-gray-50 border border-gray-100 rounded-lg p-4">
+                                <div class="relative flex items-start">
+                                    <div class="flex items-center h-5">
+                                        <input type="checkbox" id="activo" name="activo" value="1" {{ old('activo', true) ? 'checked' : '' }} class="focus:ring-emerald-500 h-5 w-5 text-emerald-600 border-gray-300 rounded transition-colors cursor-pointer">
+                                    </div>
+                                    <div class="ml-3 text-sm">
+                                        <label for="activo" class="font-bold text-gray-800 cursor-pointer select-none">Proyecto Activo</label>
+                                        <p class="text-gray-500 mt-1">Si desmarcas esta opción el proyecto se creará, pero será catalogado como inactivo temporalmente.</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+
+                        <div class="mt-8 pt-6 border-t border-gray-100 flex justify-end items-center gap-3">
+                            <a href="{{ route('proyectos.index') }}" class="px-5 py-2.5 bg-white border border-gray-300 rounded-lg shadow-sm text-sm font-semibold text-gray-700 hover:bg-gray-50 hover:text-gray-900 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-emerald-500 transition-all duration-200">
+                                Cancelar
+                            </a>
+                            <button type="submit" class="inline-flex items-center px-5 py-2.5 bg-emerald-600 border border-transparent rounded-lg shadow-sm text-sm font-semibold text-white hover:bg-emerald-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-emerald-500 transition-all duration-200">
+                                <svg class="w-5 h-5 mr-2 -ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+                                Confirmar y Guardar
+                            </button>
+                        </div>
+                    </form>
+                </div>
+                </x-ui.card>
         </div>
     </div>
-</div>
-@endsection
+</x-app-layout>

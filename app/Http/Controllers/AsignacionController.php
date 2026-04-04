@@ -82,7 +82,10 @@ class AsignacionController extends Controller
     public function reporte(): View
     {
         $cooperantes = Cooperante::where('activo', true)->orderBy('nombre')->get();
-        return view('asignaciones.reporte', compact('cooperantes'));
+        $cooperante = null;
+        $asignaciones = collect();
+        $total = 0;
+        return view('asignaciones.reporte', compact('cooperantes', 'cooperante', 'asignaciones', 'total'));
     }
 
     public function reportePorCooperante(Request $request): View

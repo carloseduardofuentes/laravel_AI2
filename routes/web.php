@@ -32,9 +32,9 @@ Route::middleware('auth')->group(function () {
 
     Route::resource('cooperantes', CooperanteController::class);
     Route::resource('proyectos', ProyectoController::class);
-    Route::resource('asignaciones', AsignacionController::class);
     Route::get('asignaciones/reporte', [AsignacionController::class, 'reporte'])->name('asignaciones.reporte');
     Route::get('asignaciones/reporte/buscar', [AsignacionController::class, 'reportePorCooperante'])->name('asignaciones.reporte.buscar');
+    Route::resource('asignaciones', AsignacionController::class);
 });
 
 require __DIR__.'/auth.php';
